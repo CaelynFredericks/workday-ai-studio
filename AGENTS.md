@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- No database, accounts or sign-in: the user asked for a frontend-only app. History lives in localStorage through `src/lib/workspace-store.ts` only.
+- All AI calls go through the one streaming route `src/routes/api/ai.ts` (prompts in `src/lib/ai.server.ts`, called from the browser with `streamAi`), so the key stays on the server and prompts stay in one place.
+- On an AI failure show the server's plain explanation; never fall back to template or canned text, because the user requires real AI output or an honest notice.
+- AI Elements files in `src/components/ai-elements` keep only the `code` Streamdown plugin to keep the server bundle small.
