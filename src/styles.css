@@ -7,6 +7,7 @@
  */
 @import "tailwindcss" source(none);
 @source "../src";
+@source "../node_modules/streamdown/dist/*.js";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -30,6 +31,14 @@
  */
 
 @theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-soft: var(--gold-soft);
+  --color-silver: var(--silver);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-gold: var(--shadow-gold);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,39 +82,49 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.875rem;
+  /* Silver, white and gold: cool silver surfaces, white cards, warm gold accents. */
+  --background: oklch(0.972 0.003 255);
+  --foreground: oklch(0.24 0.012 260);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.24 0.012 260);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.24 0.012 260);
+  --primary: oklch(0.77 0.115 85);
+  --primary-foreground: oklch(0.22 0.025 70);
+  --secondary: oklch(0.945 0.004 255);
+  --secondary-foreground: oklch(0.28 0.012 260);
+  --muted: oklch(0.955 0.004 255);
+  --muted-foreground: oklch(0.48 0.012 260);
+  --accent: oklch(0.955 0.032 90);
+  --accent-foreground: oklch(0.36 0.07 75);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.905 0.005 255);
+  --input: oklch(0.89 0.006 255);
+  --ring: oklch(0.72 0.115 85);
+  --gold: oklch(0.77 0.115 85);
+  --gold-deep: oklch(0.5 0.095 78);
+  --gold-soft: oklch(0.955 0.032 90);
+  --silver: oklch(0.86 0.006 255);
+  --gradient-gold: linear-gradient(135deg, oklch(0.86 0.095 92), oklch(0.72 0.12 78));
+  --gradient-silver: linear-gradient(160deg, oklch(1 0 0), oklch(0.935 0.005 255));
+  --gradient-hero: linear-gradient(120deg, oklch(1 0 0) 0%, oklch(0.955 0.006 255) 55%, oklch(0.94 0.045 90) 100%);
+  --shadow-soft: 0 1px 2px oklch(0.4 0.02 260 / 0.05), 0 14px 34px -18px oklch(0.4 0.02 260 / 0.22);
+  --shadow-gold: 0 10px 26px -12px color-mix(in oklab, var(--gold) 65%, transparent);
+  --chart-1: oklch(0.77 0.115 85);
+  --chart-2: oklch(0.6 0.02 260);
+  --chart-3: oklch(0.5 0.095 78);
+  --chart-4: oklch(0.86 0.006 255);
+  --chart-5: oklch(0.35 0.012 260);
+  --sidebar: oklch(0.992 0.002 255);
+  --sidebar-foreground: oklch(0.3 0.012 260);
+  --sidebar-primary: oklch(0.77 0.115 85);
+  --sidebar-primary-foreground: oklch(0.22 0.025 70);
+  --sidebar-accent: oklch(0.955 0.032 90);
+  --sidebar-accent-foreground: oklch(0.34 0.07 75);
+  --sidebar-border: oklch(0.915 0.005 255);
+  --sidebar-ring: oklch(0.72 0.115 85);
 }
 
 .dark {
@@ -152,5 +171,33 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility surface-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility bg-gold-gradient {
+  background-image: var(--gradient-gold);
+}
+
+@utility bg-silver-gradient {
+  background-image: var(--gradient-silver);
+}
+
+@utility bg-hero-gradient {
+  background-image: var(--gradient-hero);
 }
